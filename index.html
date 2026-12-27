@@ -1156,5 +1156,339 @@ function spinWheel() {
   }
   requestAnimationFrame(animate);
 }
+  // ===== BUDGET =====
+function updateBudget() {
+  budget = parseFloat(document.getElementById('budgetTotal').value) || 0;
+  const gp = parseFloat(document.getElementById('groceryPercent').value) || 40;
+  const groceryBudget = budget * gp / 100;
+  const weekly = groceryBudget / 4;
+  const spent = expenses.reduce((s, e) => s + e.amount, 0);
+  const remaining = budget - spent;
+  const pct = budget > 0 ? Math.min((spent / budget) * 100, 100) : 0;
+  document.getElementById('statTotal').textContent = '₨ ' + budget.toLocaleString();
+  document.getElementById('statSpent').textContent = '₨ ' + spent.toLocaleString();
+  document.getElementById('statRemaining').textContent = '₨ ' + Math.max(remaining, 0).toLocaleString();
+  document.getElementById('statWeekly').textContent = '₨ ' + Math.round(weekly).toLocaleString();
+  document.getElementById('budgetPercText').textContent = Math.round(pct) + '%';
+  const bar = document.getElementById('budgetBar');
+  bar.style.width = pct + '%';
+  bar.className = 'progress-bar' + (pct > 80 ? ' danger' : pct > 60 ? ' warning' : '');
+}
+
+function addExpense() {
+  const name = document.getElementById('expName').value.trim();
+  const amount = parseFloat(document.getElementById('expAmount').value);
+  const cat = document.getElementById('expCat').value;
+  const date = document.getElementById('expDate').value;
+  if (!name || !amount) { showToast('⚠️ Please fill in name and amount!'); return; }
+  expenses.push({ name, amount, cat, date: date || new Date().toISOString().split('T')[0] });
+  document.getElementById('expName').value = '';
+  document.getElementById('expAmount').value = '';
+  renderExpenses();
+  updateBudget();
+  showToast('✅ Expense added!');
+}
+
+function renderExpenses() {
+  const container = document.getElementById('expensesList');
+  if (expenses.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-light); text-align:center; padding:20px;">No expenses yet. Add your first expense above!</p>';
+    return;
+  }
+  const catColors = {'🥦 Groceries':'#E0FAF8','🍖 Meat':'#FFE8E8','🥛 Dairy':'#FFF8DC','🌾 Ration':'#DCFCE7','💊 Medicine':'#F3E8FF','👕 Clothes':'#EFF6FF','🏠 Utilities':'#FEF3C7','📦 Other':'#F1F5F9'};
+  container.innerHTML = expenses.map((e, i) => `
+    <div class="expense-item">
+      <div class="exp-icon" style="background:${catColors[e.cat]||'#F1F5F9'}">${e.cat.split(' ')[0]}</div>
+      <div class="exp-info">
+        <div class="exp-name">${e.name}</div>
+        <div class="exp-date">${e.cat} • ${e.date}</div>
+      </div>
+      <div class="exp-amount">₨ ${e.amount.toLocaleString()}</div>
+      <span class="exp-delete" onclick="deleteExpense(${i})">✕</span>
+    </div>`).join('');
+}
+
+function deleteExpense(i) {
+  expenses.splice(i, 1);
+  renderExpenses();
+  updateBudget();
+}
+
+// ===== RATION =====
+const rationItems = [
+  {name:'Flour (Atta)', emoji:'🌾', perPerson:8, unit:'kg'},
+  {name:'Rice (Chawal)', emoji:'🍚', perPerson:3, unit:'kg'},
+  {name:'Cooking Oil', emoji:'🫙', perPerson:1.5, unit:'liter'},
+  {name:'Lentils (Dal)', emoji:'🫘', perPerson:2, unit:'kg'},
+  {name:'Sugar (Cheeni)', emoji:'🍬', perPerson:1.5, unit:'kg'},
+  {name:'Tea (Chai)', emoji:'☕', perPerson:0.25, unit:'kg'},
+  {name:'Salt (Namak)', emoji:'🧂', perPerson:0.5, unit:'kg'},
+  {name:'Onion (Pyaz)', emoji:'🧅', perPerson:1.5, unit:'kg'},
+  {name:'Tomatoes', emoji:'🍅', perPerson:2, unit:'kg'},
+  {name:'Potatoes', emoji:'🥔', perPerson:2, unit:'kg'},
+  {name:'Milk (Doodh)', emoji:'🥛', perPerson:15, unit:'liter'},
+  {name:'Meat (Gosht)', emoji:'🍖', perPerson:1.5, unit:'kg'},
+];
+
+function setFamily(n) {
+  familySize = n;
+  document.querySelectorAll('#familyBtns .size-btn').forEach(b => {
+    b.classList.toggle('active', parseInt(b.textContent) === n);
+  });
+  renderRation();
+}
+
+function renderRation() {
+  const grid = document.getElementById('rationGrid');
+  grid.innerHTML = rationItems.map(item => {
+    const amount = (item.perPerson * familySize).toFixed(1);
+    return `<div class="ration-item">
+      <div class="ration-emoji">${item.emoji}</div>
+      <div class="ration-name">${item.name}</div>
+      <div class="ration-amount">${amount}</div>
+      <div class="ration-unit">${item.unit} / month</div>
+    </div>`;
+  }).join('');
+}
+
+// ===== CHORES =====
+function renderChores() {
+  const grid = document.getElementById('choresGrid');
+  grid.innerHTML = chores.map((c, i) => `
+    <div class="chore-card ${c.done ? 'done' : ''}">
+      <div class="chore-top">
+        <div class="chore-emoji">${c.emoji}</div>
+        <div class="chore-check ${c.done ? 'checked' : ''}" onclick="toggleChore(${i})">${c.done ? '✓' : ''}</div>
+      </div>
+      <div class="chore-name">${c.name}</div>
+      <div class="chore-person">👤 ${c.person}</div>
+    </div>`).join('');
+}
+
+function toggleChore(i) {
+  chores[i].done = !chores[i].done;
+  renderChores();
+}
+
+function rotateChores() {
+  const persons = chores.map(c => c.person);
+  persons.push(persons.shift());
+  chores.forEach((c, i) => c.person = persons[i]);
+  chores.forEach(c => c.done = false);
+  renderChores();
+  showToast('🔄 Chores rotated for next week!');
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2D3748;color:white;padding:12px 24px;border-radius:30px;font-family:Nunito,sans-serif;font-weight:700;font-size:15px;z-index:999;box-shadow:0 4px 20px rgba(0,0,0,0.2);';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2500);
+}
+
+// =====================================================
+// ===== SITE SETTINGS  (EDIT THIS PART EASILY) =========
+// =====================================================
+const SITE = {
+  name: 'GharPlanner',
+  url: 'www.yourwebsite.com',          // <-- your website address
+  minAge: 18,                          // <-- minimum age (change to 30 if needed)
+  lastUpdated: 'January 2027'          // <-- update when you change a policy
+};
+
+const CONTACT = {
+  email:    'imrankhushi856@gmail.com', // <-- your email
+  phone:    '',                         // <-- your phone (or leave '')
+  whatsapp: '',                         // <-- WhatsApp number (or leave '')
+  address:  '',                         // <-- your address (or leave '')
+  hours:    ''                          // <-- working hours (or leave '')
+};
+
+// Each page: emoji, title, intro, and sections [{h: heading, p: [paragraphs], list: [bullets], highlight: true/false}]
+// To add a new page, copy one block, give it a new key, and it appears in the footer automatically.
+const PAGES = {
+  privacy: {
+    emoji: '🔒',
+    title: 'Privacy Policy',
+    intro: `Your family's privacy matters to us. ${SITE.name} is built to be simple and respectful: we keep the information we handle to a minimum, and this page explains in plain words what that means for you.`,
+    sections: [
+      { h: 'Minimum Age Requirement', highlight: true, p: [
+        `${SITE.name} is intended only for people who are <strong>${SITE.minAge} years of age or older</strong>. If you are under ${SITE.minAge}, please do not use this website.`,
+        `We do not knowingly collect personal information from anyone under ${SITE.minAge}. <strong>No advertisements of any kind are directed toward minors</strong> on this website. If we learn that a person under ${SITE.minAge} has used the site, we will take steps to remove any related information.`
+      ]},
+      { h: 'Information We Collect', p: [
+        `${SITE.name} does not require you to create an account. The meal plans you save are stored <strong>only in your own browser</strong> (local storage) on your device. We do not receive or store them on our servers.`
+      ], list: [
+        'We do not ask for your name, phone number, or address to use the tools.',
+        'Budget figures, expenses, and chores you enter stay on your device.',
+        'If you contact us by email, we only keep your message to reply to you.'
+      ]},
+      { h: 'Cookies and Third-Party Services', p: [
+        'This website may use basic cookies or similar technologies to work properly. We also load fonts from Google Fonts, which may receive standard technical information such as your IP address.',
+        'If we show advertisements in the future, they may be provided by third parties such as Google, which may use cookies to show relevant ads. You can control ad personalization through your Google Ads Settings. Ads will never be directed toward minors.'
+      ]},
+      { h: 'How We Use Information', list: [
+        'To make the tools work and remember your saved meal plan.',
+        'To improve the website and fix problems.',
+        'To reply to your messages.'
+      ]},
+      { h: 'Data Security', p: [
+        'We take reasonable care to protect the website. Since your saved data lives in your own browser, clearing your browser data will remove it. No method of internet use is 100% secure, so please do not enter sensitive information such as passwords or bank details.'
+      ]},
+      { h: 'Your Choices', p: [
+        'You can clear your saved data at any time by clearing your browser data or using the “Clear All” button in the Meal Planner. You may contact us to ask any question about your privacy.'
+      ]},
+      { h: 'Changes to This Policy', p: [
+        'We may update this policy from time to time. The “Last updated” date at the top shows the latest version.'
+      ]},
+      { h: 'Contact', p: [
+        `Questions about this policy? Email us at <a href="mailto:${CONTACT.email}">${CONTACT.email}</a>.`
+      ]}
+    ]
+  },
+
+  terms: {
+    emoji: '📜',
+    title: 'Terms & Conditions',
+    intro: `Welcome to ${SITE.name}! By using this website you agree to the simple rules below. They are here to keep the tools safe, fair, and useful for every family.`,
+    sections: [
+      { h: 'Who May Use This Website', highlight: true, p: [
+        `You must be at least <strong>${SITE.minAge} years old</strong> to use ${SITE.name}.`
+      ]},
+      { h: 'Use of the Tools', list: [
+        'The meal planner, budget tracker, ration calculator, and chore rotator are provided for personal, family use.',
+        'You agree not to misuse, copy, or attempt to damage the website.',
+        'We may change or remove features at any time.'
+      ]},
+      { h: 'Accuracy of Information', p: [
+        'Ration quantities and budget suggestions are general estimates. Every family is different, so please adjust them to your own needs.'
+      ]},
+      { h: 'Intellectual Property', p: [
+        `The design, text, and code of ${SITE.name} belong to the website owner. Please do not copy or resell them without permission.`
+      ]},
+      { h: 'Limitation of Liability', p: [
+        'We provide the website “as is”. We are not responsible for any loss resulting from the use of the tools or from reliance on their estimates.'
+      ]},
+      { h: 'Changes to These Terms', p: [
+        'We may update these terms at any time. Continuing to use the website means you accept the updated terms.'
+      ]}
+    ]
+  },
+
+  disclaimer: {
+    emoji: '⚠️',
+    title: 'Disclaimer',
+    intro: `${SITE.name} is a planning helper, not a professional advisor. Please read this short note so you know what to expect from our tools.`,
+    sections: [
+      { h: 'General Information Only', p: [
+        'Everything on this website is for general information and planning purposes only.'
+      ]},
+      { h: 'Not Professional Advice', p: [
+        'Budget suggestions are not financial advice, and meal or ration suggestions are not medical or nutritional advice. For health, dietary, or financial decisions, please speak to a qualified professional.'
+      ]},
+      { h: 'No Guarantees', p: [
+        'We work to keep the tools accurate and working, but we cannot guarantee they will always be error-free or available.'
+      ]},
+      { h: 'External Links', p: [
+        'If this website links to other websites, we are not responsible for their content or privacy practices.'
+      ]}
+    ]
+  },
+
+  about: {
+    emoji: '🏠',
+    title: 'About Us',
+    intro: `${SITE.name} was created to make everyday family planning calm and simple: what to cook, how much to spend, and who does what.`,
+    sections: [
+      { h: 'Our Mission', p: [
+        'We believe good planning should be free, easy, and available to every household. No signup, no complicated screens — just helpful tools.'
+      ]},
+      { h: 'What We Offer', list: [
+        '🍽️ Weekly meal planner with a fun spin wheel',
+        '💰 Monthly budget and expense tracker',
+        '🌾 Ration calculator by family size',
+        '✅ Weekly chore rotator'
+      ]}
+    ]
+  },
+
+  contact: {
+    emoji: '📞',
+    title: 'Contact Us',
+    intro: 'We would love to hear from you! Questions, suggestions, or feedback — reach out using any of the details below.',
+    contact: true,
+    sections: [
+      { h: 'We Reply Soon', p: [
+        'We try to reply to every message within 2–3 working days.'
+      ]}
+    ]
+  }
+};
+
+// Order of links shown in the footer
+const FOOTER_ORDER = ['about', 'privacy', 'terms', 'disclaimer', 'contact'];
+
+function renderFooterLinks() {
+  document.getElementById('footerLinks').innerHTML = FOOTER_ORDER
+    .filter(k => PAGES[k])
+    .map(k => `<a onclick="openPage('${k}')">${PAGES[k].title}</a>`).join('');
+}
+
+function contactHTML() {
+  const rows = [
+    ['📧', 'Email', CONTACT.email ? `<a href="mailto:${CONTACT.email}">${CONTACT.email}</a>` : ''],
+    ['📱', 'Phone', CONTACT.phone ? `<a href="tel:${CONTACT.phone.replace(/\s/g,'')}">${CONTACT.phone}</a>` : ''],
+    ['💬', 'WhatsApp', CONTACT.whatsapp ? `<a href="https://wa.me/${CONTACT.whatsapp.replace(/\D/g,'')}" target="_blank" rel="noopener">${CONTACT.whatsapp}</a>` : ''],
+    ['📍', 'Address', CONTACT.address],
+    ['🕐', 'Working Hours', CONTACT.hours]
+  ].filter(r => r[2]);
+  return `<div class="legal-section"><h2>Get in Touch</h2>` +
+    rows.map(r => `<div class="contact-row"><div class="ci">${r[0]}</div><div><div class="cl">${r[1]}</div><div class="cv">${r[2]}</div></div></div>`).join('') +
+    `</div>`;
+}
+
+function openPage(key) {
+  const pg = PAGES[key];
+  if (!pg) return;
+  let html = `<div class="legal-hero">
+      <div class="legal-emoji">${pg.emoji}</div>
+      <h1>${pg.title}</h1>
+      <p>${pg.intro}</p>
+      <div class="legal-updated">Last updated: ${SITE.lastUpdated}</div>
+    </div>`;
+  if (pg.contact) html += contactHTML();
+  pg.sections.forEach(s => {
+    html += `<div class="legal-section ${s.highlight ? 'legal-highlight' : ''}"><h2>${s.h}</h2>`;
+    (s.p || []).forEach(t => html += `<p>${t}</p>`);
+    if (s.list) html += '<ul>' + s.list.map(li => `<li>${li}</li>`).join('') + '</ul>';
+    html += '</div>';
+  });
+  document.getElementById('legalContent').innerHTML = html;
+  const ov = document.getElementById('legalOverlay');
+  ov.classList.add('open');
+  ov.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closePage() {
+  document.getElementById('legalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePage(); });
+
+// ===== INIT =====
+window.onload = function() {
+  renderFooterLinks();
+  renderMeals();
+  renderRation();
+  renderChores();
+  loadMealPlan();
+  document.getElementById('expDate').valueAsDate = new Date();
+};
+</script>
+</body>
+</html>
 
 
