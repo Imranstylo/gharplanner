@@ -669,7 +669,6 @@
     </nav>
   </div>
 </header>
-
 <div class="hero">
   <h1>Plan Your Week,<br>Feed Your Family 🏠</h1>
   <p>Weekly meals, monthly budget, ration calculator — everything your family needs in one place.</p>
@@ -677,4 +676,495 @@
     <div class="badge">🍛 Meal Planner</div>
     <div class="badge">💰 Budget Tracker</div>
     <div class="badge">🌾 Ration Calculator</div>
-    <div class="badge">✅ Chore R
+    <div class="badge">✅ Chore Rotator</div>
+  </div>
+</div>
+
+<main>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('meals')">
+      <span class="tab-icon">🍽️</span> Meal Planner
+    </button>
+    <button class="tab-btn" onclick="showTab('budget')">
+      <span class="tab-icon">💰</span> Budget
+    </button>
+    <button class="tab-btn" onclick="showTab('ration')">
+      <span class="tab-icon">🌾</span> Ration
+    </button>
+    <button class="tab-btn" onclick="showTab('chores')">
+      <span class="tab-icon">✅</span> Chores
+    </button>
+  </div>
+
+  <!-- ===== MEALS TAB ===== -->
+  <div id="tab-meals" class="section active">
+    <div class="summary-banner">
+      <div class="icon">🗓️</div>
+      <div>
+        <h3>This Week's Meal Plan</h3>
+        <p>Fill in breakfast, lunch & dinner for each day. Use the spin wheel for a random meal idea!</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="icon" style="background:var(--primary-light);">📅</div>
+        Weekly Meal Schedule
+      </div>
+      <div class="week-grid">
+        <div class="day-card day-mon">
+          <div class="day-header">Monday</div>
+          <div class="day-body">
+            <div class="meal-slot"><div class="meal-label">Breakfast</div><input class="meal-input" placeholder="e.g. Paratha" /></div>
+            <div class="meal-slot"><div class="meal-label">Lunch</div><input class="meal-input" placeholder="e.g. Dal" /></div>
+            <div class="meal-slot"><div class="meal-label">Dinner</div><input class="meal-input" placeholder="e.g. Chicken" /></div>
+          </div>
+        </div>
+        <div class="day-card day-tue">
+          <div class="day-header">Tuesday</div>
+          <div class="day-body">
+            <div class="meal-slot"><div class="meal-label">Breakfast</div><input class="meal-input" placeholder="e.g. Eggs" /></div>
+            <div class="meal-slot"><div class="meal-label">Lunch</div><input class="meal-input" placeholder="e.g. Rice" /></div>
+            <div class="meal-slot"><div class="meal-label">Dinner</div><input class="meal-input" placeholder="e.g. Sabzi" /></div>
+          </div>
+        </div>
+        <div class="day-card day-wed">
+          <div class="day-header">Wednesday</div>
+          <div class="day-body">
+            <div class="meal-slot"><div class="meal-label">Breakfast</div><input class="meal-input" placeholder="e.g. Roti" /></div>
+            <div class="meal-slot"><div class="meal-label">Lunch</div><input class="meal-input" placeholder="e.g. Meat" /></div>
+            <div class="meal-slot"><div class="meal-label">Dinner</div><input class="meal-input" placeholder="e.g. Daal" /></div>
+          </div>
+        </div>
+        <div class="day-card day-thu">
+          <div class="day-header">Thursday</div>
+          <div class="day-body">
+            <div class="meal-slot"><div class="meal-label">Breakfast</div><input class="meal-input" placeholder="e.g. Halwa" /></div>
+            <div class="meal-slot"><div class="meal-label">Lunch</div><input class="meal-input" placeholder="e.g. Biryani" /></div>
+            <div class="meal-slot"><div class="meal-label">Dinner</div><input class="meal-input" placeholder="e.g. Karahi" /></div>
+          </div>
+        </div>
+        <div class="day-card day-fri">
+          <div class="day-header">Friday</div>
+          <div class="day-body">
+            <div class="meal-slot"><div class="meal-label">Breakfast</div><input class="meal-input" placeholder="e.g. Puri" /></div>
+            <div class="meal-slot"><div class="meal-label">Lunch</div><input class="meal-input" placeholder="e.g. Fish" /></div>
+            <div class="meal-slot"><div class="meal-label">Dinner</div><input class="meal-input" placeholder="e.g. Qeema" /></div>
+          </div>
+        </div>
+        <div class="day-card day-sat">
+          <div class="day-header">Saturday</div>
+          <div class="day-body">
+            <div class="meal-slot"><div class="meal-label">Breakfast</div><input class="meal-input" placeholder="e.g. Nihari" /></div>
+            <div class="meal-slot"><div class="meal-label">Lunch</div><input class="meal-input" placeholder="e.g. Pulao" /></div>
+            <div class="meal-slot"><div class="meal-label">Dinner</div><input class="meal-input" placeholder="e.g. BBQ" /></div>
+          </div>
+        </div>
+        <div class="day-card day-sun">
+          <div class="day-header">Sunday</div>
+          <div class="day-body">
+            <div class="meal-slot"><div class="meal-label">Breakfast</div><input class="meal-input" placeholder="e.g. Anda" /></div>
+            <div class="meal-slot"><div class="meal-label">Lunch</div><input class="meal-input" placeholder="e.g. Daal" /></div>
+            <div class="meal-slot"><div class="meal-label">Dinner</div><input class="meal-input" placeholder="e.g. Korma" /></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="saveMealPlan()">💾 Save Meal Plan</button>
+        <button class="btn-secondary" onclick="clearMealPlan()">🔄 Clear All</button>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; flex-wrap:wrap;">
+      <div class="card">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-light);">🎯</div>
+          Spin for Today's Meal
+        </div>
+        <div class="spin-section">
+          <div class="wheel-container">
+            <canvas id="wheelCanvas" width="280" height="280"></canvas>
+          </div>
+          <button class="spin-btn" id="spinBtn" onclick="spinWheel()">🎲 Spin the Wheel!</button>
+          <div id="spinResult"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <div class="icon" style="background:var(--primary-light);">🍛</div>
+          Manage Your Meals
+        </div>
+        <div class="meals-manage">
+          <input id="newMealInput" placeholder="Add a meal (e.g. Biryani)" onkeypress="if(event.key==='Enter') addMeal()" />
+          <button class="btn-add" onclick="addMeal()">+ Add</button>
+        </div>
+        <div class="meals-tags" id="mealsTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BUDGET TAB ===== -->
+  <div id="tab-budget" class="section">
+    <div class="summary-banner" style="background:linear-gradient(135deg,#F59E0B,#EF4444);">
+      <div class="icon">💰</div>
+      <div>
+        <h3>Monthly Budget Tracker</h3>
+        <p>Set your monthly budget, track expenses, and stay within your limits.</p>
+      </div>
+    </div>
+
+    <div class="budget-grid">
+      <div class="budget-stat bs-total">
+        <div class="stat-label">Monthly Budget</div>
+        <div class="stat-value" id="statTotal">₨ 0</div>
+        <div class="stat-sub">Total set budget</div>
+      </div>
+      <div class="budget-stat bs-spent">
+        <div class="stat-label">Total Spent</div>
+        <div class="stat-value" id="statSpent">₨ 0</div>
+        <div class="stat-sub">This month</div>
+      </div>
+      <div class="budget-stat bs-remaining">
+        <div class="stat-label">Remaining</div>
+        <div class="stat-value" id="statRemaining">₨ 0</div>
+        <div class="stat-sub">Left to spend</div>
+      </div>
+      <div class="budget-stat bs-weekly">
+        <div class="stat-label">Weekly Budget</div>
+        <div class="stat-value" id="statWeekly">₨ 0</div>
+        <div class="stat-sub">Recommended / week</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#FEF3C7;">⚙️</div>Budget Settings</div>
+      <div class="budget-form">
+        <div class="form-group">
+          <label>Monthly Income / Budget (₨)</label>
+          <input type="number" id="budgetTotal" placeholder="e.g. 50000" oninput="updateBudget()" />
+        </div>
+        <div class="form-group">
+          <label>Grocery Percentage (%)</label>
+          <input type="number" id="groceryPercent" placeholder="e.g. 40" value="40" oninput="updateBudget()" />
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-weight:700; font-size:14px;">Budget Used</span>
+          <span id="budgetPercText" style="font-weight:700; font-size:14px; color:var(--primary);">0%</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="budgetBar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:var(--primary-light);">➕</div>Add Expense</div>
+      <div class="budget-form">
+        <div class="form-group">
+          <label>Expense Name</label>
+          <input type="text" id="expName" placeholder="e.g. Vegetables, Meat" />
+        </div>
+        <div class="form-group">
+          <label>Amount (₨)</label>
+          <input type="number" id="expAmount" placeholder="e.g. 2000" />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="expCat">
+            <option>🥦 Groceries</option>
+            <option>🍖 Meat</option>
+            <option>🥛 Dairy</option>
+            <option>🌾 Ration</option>
+            <option>💊 Medicine</option>
+            <option>👕 Clothes</option>
+            <option>🏠 Utilities</option>
+            <option>📦 Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="expDate" />
+        </div>
+      </div>
+      <button class="btn-primary" style="margin-top:16px;" onclick="addExpense()">➕ Add Expense</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:var(--green-light);">📋</div>Expense History</div>
+      <div class="expenses-list" id="expensesList">
+        <p style="color:var(--text-light); text-align:center; padding:20px;">No expenses yet. Add your first expense above!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RATION TAB ===== -->
+  <div id="tab-ration" class="section">
+    <div class="summary-banner" style="background:linear-gradient(135deg,#10B981,#059669);">
+      <div class="icon">🌾</div>
+      <div>
+        <h3>Monthly Ration Calculator</h3>
+        <p>Select your family size and get the right ration quantities for the month.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:var(--green-light);">👨‍👩‍👧‍👦</div>Select Family Size</div>
+      <div class="family-selector">
+        <label>Family Members:</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" id="familyBtns">
+          <button class="size-btn" onclick="setFamily(2)">2</button>
+          <button class="size-btn active" onclick="setFamily(4)">4</button>
+          <button class="size-btn" onclick="setFamily(6)">6</button>
+          <button class="size-btn" onclick="setFamily(8)">8</button>
+          <button class="size-btn" onclick="setFamily(10)">10</button>
+          <button class="size-btn" onclick="setFamily(12)">12</button>
+        </div>
+      </div>
+      <div class="ration-grid" id="rationGrid"></div>
+    </div>
+  </div>
+
+  <!-- ===== CHORES TAB ===== -->
+  <div id="tab-chores" class="section">
+    <div class="summary-banner" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9);">
+      <div class="icon">✅</div>
+      <div>
+        <h3>Weekly Chore Rotator</h3>
+        <p>Assign household tasks to family members. Rotate every week automatically!</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+        <div class="card-title" style="margin:0;">
+          <div class="icon" style="background:var(--purple-light);">🏠</div>
+          This Week's Chores
+        </div>
+        <button class="btn-secondary" onclick="rotateChores()">🔄 Rotate Week</button>
+      </div>
+      <div class="chores-grid" id="choresGrid"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-links" id="footerLinks"></div>
+  <p>Made with ❤️ by <strong>GharPlanner</strong> — Your Family Planning Tool</p>
+  <p style="margin-top:6px; font-size:12px;">Plan smarter. Cook better. Save more. 🍽️</p>
+</footer>
+
+<!-- LEGAL PAGES OVERLAY (filled by JavaScript) -->
+<div class="legal-overlay" id="legalOverlay">
+  <div class="legal-top">
+    <div class="legal-top-inner">
+      <div class="logo">🍽️ Ghar<span>Planner</span></div>
+      <button class="legal-close" onclick="closePage()">✕ Close</button>
+    </div>
+  </div>
+  <div class="legal-wrap" id="legalContent"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="spinModal">
+  <div class="modal">
+    <div style="font-size:48px; margin-bottom:10px;">🎉</div>
+    <h3>Today's Meal!</h3>
+    <p>The wheel has decided your meal for today:</p>
+    <div class="result-meal" id="modalMeal"></div>
+    <button class="btn-primary" onclick="document.getElementById('spinModal').classList.remove('open')">Great! Let's Cook 🍳</button>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+let meals = ['Dal Makhani','Chicken Karahi','Biryani','Aloo Sabzi','Qeema','Fish Curry','Palak Gosht','Nihari','Haleem','Mutton Pulao'];
+let expenses = [];
+let budget = 0;
+let familySize = 4;
+let chores = [
+  {name:'Cooking', emoji:'🍳', person:'Ammi', done:false},
+  {name:'Dishes', emoji:'🍽️', person:'Bhai', done:false},
+  {name:'Sweeping', emoji:'🧹', person:'Apa', done:false},
+  {name:'Laundry', emoji:'👕', person:'Abu', done:false},
+  {name:'Grocery', emoji:'🛒', person:'Bhai', done:false},
+  {name:'Gardening', emoji:'🌿', person:'Ammi', done:false},
+  {name:'Trash', emoji:'🗑️', person:'Abu', done:false},
+  {name:'Car Wash', emoji:'🚗', person:'Bhai', done:false},
+];
+
+// ===== TABS =====
+function showTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if (b.textContent.toLowerCase().includes(name === 'meals' ? 'meal' : name)) b.classList.add('active');
+  });
+  // Also update header nav
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.remove('active');
+    if (b.textContent.toLowerCase().includes(name === 'meals' ? 'meal' : name)) b.classList.add('active');
+  });
+}
+
+// ===== MEAL PLAN =====
+function saveMealPlan() {
+  const inputs = document.querySelectorAll('.meal-input');
+  const data = {};
+  const days = ['mon','tue','wed','thu','fri','sat','sun'];
+  days.forEach((d,i) => {
+    data[d] = {
+      breakfast: inputs[i*3].value,
+      lunch: inputs[i*3+1].value,
+      dinner: inputs[i*3+2].value
+    };
+  });
+  localStorage.setItem('mealPlan', JSON.stringify(data));
+  showToast('✅ Meal plan saved!');
+}
+
+function clearMealPlan() {
+  document.querySelectorAll('.meal-input').forEach(i => i.value = '');
+  showToast('🔄 Meal plan cleared!');
+}
+
+function loadMealPlan() {
+  const data = localStorage.getItem('mealPlan');
+  if (!data) return;
+  const plan = JSON.parse(data);
+  const inputs = document.querySelectorAll('.meal-input');
+  const days = ['mon','tue','wed','thu','fri','sat','sun'];
+  days.forEach((d,i) => {
+    if (plan[d]) {
+      inputs[i*3].value = plan[d].breakfast || '';
+      inputs[i*3+1].value = plan[d].lunch || '';
+      inputs[i*3+2].value = plan[d].dinner || '';
+    }
+  });
+}
+
+// ===== MEALS MANAGEMENT =====
+function renderMeals() {
+  const container = document.getElementById('mealsTags');
+  container.innerHTML = meals.map((m, i) => `
+    <div class="meal-tag">
+      🍛 ${m}
+      <span class="remove" onclick="removeMeal(${i})">×</span>
+    </div>`).join('');
+  drawWheel();
+}
+
+function addMeal() {
+  const input = document.getElementById('newMealInput');
+  const val = input.value.trim();
+  if (!val) return;
+  meals.push(val);
+  input.value = '';
+  renderMeals();
+}
+
+function removeMeal(i) {
+  meals.splice(i, 1);
+  renderMeals();
+}
+
+// ===== SPIN WHEEL =====
+let spinning = false;
+let currentAngle = 0;
+
+function drawWheel() {
+  const canvas = document.getElementById('wheelCanvas');
+  const ctx = canvas.getContext('2d');
+  const cx = 140, cy = 140, r = 130;
+  ctx.clearRect(0, 0, 280, 280);
+  const colors = ['#FF6B6B','#4ECDC4','#FFD93D','#A855F7','#22C55E','#F472B6','#FB923C','#60A5FA','#34D399','#FBBF24'];
+  const n = meals.length;
+  const slice = (2 * Math.PI) / n;
+  for (let i = 0; i < n; i++) {
+    const start = currentAngle + i * slice;
+    const end = start + slice;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end);
+    ctx.closePath();
+    ctx.fillStyle = colors[i % colors.length];
+    ctx.fill();
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + slice / 2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 12px Nunito, sans-serif';
+    const label = meals[i].length > 10 ? meals[i].substring(0, 9) + '…' : meals[i];
+    ctx.fillText(label, r - 10, 4);
+    ctx.restore();
+  }
+  // Center circle
+  ctx.beginPath();
+  ctx.arc(cx, cy, 18, 0, 2 * Math.PI);
+  ctx.fillStyle = 'white';
+  ctx.fill();
+  // Arrow/pointer
+  ctx.beginPath();
+  ctx.moveTo(cx + r - 10, cy);
+  ctx.lineTo(cx + r + 14, cy - 10);
+  ctx.lineTo(cx + r + 14, cy + 10);
+  ctx.closePath();
+  ctx.fillStyle = '#2D3748';
+  ctx.fill();
+}
+
+function spinWheel() {
+  if (spinning || meals.length === 0) return;
+  spinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('spinResult').textContent = '';
+  const extraSpins = (Math.floor(Math.random() * 5) + 5) * 2 * Math.PI;
+  const randomStop = Math.random() * 2 * Math.PI;
+  const totalRotation = extraSpins + randomStop;
+  const duration = 3500;
+  const start = performance.now();
+  const startAngle = currentAngle;
+
+  function animate(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 4);
+    currentAngle = startAngle + totalRotation * ease;
+    drawWheel();
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      spinning = false;
+      document.getElementById('spinBtn').disabled = false;
+      const n = meals.length;
+      const slice = (2 * Math.PI) / n;
+      const normalizedAngle = ((currentAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      const pointer = (2 * Math.PI - normalizedAngle) % (2 * Math.PI);
+      const idx = Math.floor(pointer / slice) % n;
+      const selected = meals[idx];
+      document.getElementById('modalMeal').textContent = selected;
+      document.getElementById('spinModal').classList.add('open');
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+// ===== BUDGET =====
+function updateBudget() {
+  budget = parseFloat(document.getElementById('budgetTotal').value) || 0;
+  const gp = parseFloat(document.getElementById('groceryPercent').value) || 40;
+  const groceryBudget = budget * gp / 100;
+  const weekly = groceryBudget / 4;
+  const spent = expenses.reduce((s, e) => s + e.amount, 0);
+  const remaining = budget - spent;
+  const pct = budget > 0 ? Math.min((spent / budget) * 100, 100) : 0;
+  document.getElementById('statTotal').textContent = '₨ ' + budget.toLocaleString();
+  docume
