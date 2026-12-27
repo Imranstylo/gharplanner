@@ -1157,14 +1157,4 @@ function spinWheel() {
   requestAnimationFrame(animate);
 }
 
-// ===== BUDGET =====
-function updateBudget() {
-  budget = parseFloat(document.getElementById('budgetTotal').value) || 0;
-  const gp = parseFloat(document.getElementById('groceryPercent').value) || 40;
-  const groceryBudget = budget * gp / 100;
-  const weekly = groceryBudget / 4;
-  const spent = expenses.reduce((s, e) => s + e.amount, 0);
-  const remaining = budget - spent;
-  const pct = budget > 0 ? Math.min((spent / budget) * 100, 100) : 0;
-  document.getElementById('statTotal').textContent = '₨ ' + budget.toLocaleString();
-  docume
+
